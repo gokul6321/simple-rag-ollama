@@ -25,3 +25,14 @@ Adding the `search_document:` and `search_query:` prefixes moved it to second.
 The office hours line still ranked first, so `k=1` would still miss it.
 
 Possible next steps: a stronger embedding model, hybrid search or a reranker.
+
+
+
+## C# version
+
+`csharp/` contains the same idea in .NET 10, using Microsoft.Extensions.AI, OllamaSharp and an in-memory cosine similarity search.
+
+With Ollama running and both models pulled: `dotnet run --project csharp`
+
+For "When can we release to production?", the deployment line ranked second, so `k=1` would miss it.
+Telling the model that a release to production means a deployment helped it answer.
