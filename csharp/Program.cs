@@ -32,7 +32,7 @@ string[] questions =
 foreach (var question in questions)
 {
     var query = await embedder.GenerateVectorAsync("search_query: " + question);
-    var top = index.OrderByDescending(c => Cosine(query.Span, c.Vector.Span)).Take(3).ToList();
+    var top = index.OrderByDescending(c => Cosine(query.Span, c.Vector.Span)).Take(2).ToList();
 
     Console.WriteLine($"\nRetrieved for: {question}");
     foreach (var c in top)
